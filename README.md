@@ -52,7 +52,7 @@ The two `ALH` folders also contain files that are not used for the tables in the
 | `gensys.m`, `qzdiv.m`, `qzswitch.m` | Third-party code called by `ree_sims.m`; see [Third-party code](#third-party-code). |
 | `<prefix>_parameter_estimates.csv` | Parameter values read by the two scripts above. |
 
-`Small-Scale Model/Dynare/ssnkf.mod` and `Medium-Scale Model/Dynare/msnkf.mod` are described under [Dynare files](#dynare-files).
+`Small-Scale Model/Data/SSNKF Data.xlsx` and `Medium-Scale Model/Data/MSNKF Data.xlsx` hold the raw series and the calculations that turn them into the model data; see [Data](#data). `Small-Scale Model/Dynare/ssnkf.mod` and `Medium-Scale Model/Dynare/msnkf.mod` are described under [Dynare files](#dynare-files).
 
 ## Data
 
@@ -74,7 +74,7 @@ The data are quarterly U.S. series. The `.mat` files hold the transformed series
 
 The first two rows of every file are zeros and are not used (`first_observation = 3`). The three dated files end at the business cycle peak before each recession and are used for estimation. The full file is used by the forecast scripts for the six quarters after each peak. The dated files are the first rows of the full file. The data files in an `AL` folder and in the matching `ALH` folder are the same.
 
-The raw series come from FRED (Federal Reserve Bank of St. Louis). The small-scale data are built as in Herbst and Schorfheide (2016) from real GDP, the civilian noninstitutional population, the consumer price index and the federal funds rate. The medium-scale data are built as in Smets and Wouters (2007) from real GDP, the GDP deflator, personal consumption expenditures, fixed private investment, civilian employment, the civilian noninstitutional population, average weekly hours, compensation per hour and the federal funds rate. The raw series and the calculations that transform them are not included in this repository.
+The raw series come from FRED (Federal Reserve Bank of St. Louis). The small-scale data are built as in Herbst and Schorfheide (2016) from real GDP, the civilian noninstitutional population, the consumer price index and the federal funds rate. The medium-scale data are built as in Smets and Wouters (2007) from real GDP, the GDP deflator, personal consumption expenditures, fixed private investment, civilian employment, the civilian noninstitutional population, average weekly hours, compensation per hour and the federal funds rate. The raw series and the calculations that transform them are in two Excel workbooks, `Small-Scale Model/Data/SSNKF Data.xlsx` and `Medium-Scale Model/Data/MSNKF Data.xlsx`. In each, the `Data` sheet has the raw series on the left and the transformed series on the right, for 1947Q1–2021Q2, and the sheets `2001`, `2007` and `2020` are the same sheet cut off at each business cycle peak. The medium-scale workbook names the FRED series (`GDPC96`, `GDPDEF`, `PCEC`, `FPI`, `CE16OV`, `LNS10000000`, `PRS85006023`, `PRS85006103` and the federal funds rate). The transformed series in the two `Data` sheets equal the series in `ssnkf_data.mat` and `msnkf_data.mat` exactly. No script reads the workbooks or writes the `.mat` files.
 
 ### Starting values, priors and proposal covariance
 
@@ -175,7 +175,7 @@ These files were written by others and are included because the code calls them.
 
 - **v1.0.0** is the code as it was when the paper was published.
 - Changes since v1.0.0. No code file was changed.
-  - The two Dynare model files were added.
+  - The two Dynare model files and the two data workbooks were added.
   - `Medium-Scale Model/ALH/parameter_draws.csv`, which no script reads, was removed. It is still available in v1.0.0.
   - This README, a license and a citation file were added.
 
