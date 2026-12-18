@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper listed under preferred-citation."
+type: software
+title: "Replication package for: Bayesian Forecasting of U.S. Recessions Using New Keynesian Models with Heterogeneous Expectations"
+authors:
+  - family-names: Elias
+    given-names: Christopher J.
+    affiliation: Eastern Michigan University
+repository-code: "https://github.com/celias456/elias-2022-recession-forecasting-nk"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Bayesian Forecasting of U.S. Recessions Using New Keynesian Models with Heterogeneous Expectations"
+  authors:
+    - family-names: Elias
+      given-names: Christopher J.
+  journal: "Applied Economics Letters"
+  volume: 30
+  issue: 9
+  start: 1218
+  end: 1221
+  year: 2022
+  doi: "10.1080/13504851.2022.2041173"
